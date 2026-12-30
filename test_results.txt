@@ -1,0 +1,4 @@
+Test: 7405 queries, 59 moved, 41 separate moves
+Shorter time: AUROC 0.606, average precision 0.010, caught in riskiest 10% 12%
+Category + time: AUROC 0.651, average precision 0.015, caught in riskiest 10% 27%
+AUROC gain, 95% range: +0.003 to +0.084
