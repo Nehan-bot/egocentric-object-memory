@@ -71,3 +71,4 @@ for _ in range(1000):
         gain.append(roc_auc_score(y[i], new[i]) - roc_auc_score(y[i], old[i]))
 low, high = np.percentile(gain, [2.5, 97.5])
 print(f"AUROC gain from history, 95% range: {low:+.3f} to {high:+.3f}")
+q.to_csv("history_queries.csv", index=False)
