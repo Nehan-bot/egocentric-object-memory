@@ -5,7 +5,8 @@ import pandas as pd
 
 KINDS = ["multiuser_clean", "multiuser_cook", "multiuser_meal",
          "multiuser_party", "multiskeleton_party"]
-NEEDED = ["instances.json", "2d_bounding_box.csv", "scene_objects.csv"]
+NEEDED = ["instances.json", "2d_bounding_box.csv", "scene_objects.csv",
+          "aria_trajectory.csv"]
 T = "timestamp[ns]"
 XYZ = ["t_wo_x[m]", "t_wo_y[m]", "t_wo_z[m]"]
 
@@ -63,7 +64,7 @@ chosen = []
 for kind in KINDS:
     names = [n for n in sequences if kind in n and n.endswith("M1292")]
     names.sort(key=lambda n: int(re.search(r"seq(\d+)", n).group(1)))
-    chosen += names[:4]
+    chosen += names
 
 rows = []
 for i, name in enumerate(chosen, 1):

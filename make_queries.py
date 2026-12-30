@@ -13,7 +13,7 @@ recordings = list(pd.read_csv("all_gaps.csv")["recording"].unique())
 split, count = {}, {}
 for name in recordings:
     kind = name.split("_seq")[0]
-    split[name] = ["train", "train", "val", "test"][count.get(kind, 0)]
+    split[name] = ["train", "train", "val", "test"][count.get(kind, 0) % 4]
     count[kind] = count.get(kind, 0) + 1
 
 moves = pd.read_csv("moves.csv")
