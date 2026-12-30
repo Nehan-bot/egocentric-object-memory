@@ -37,12 +37,26 @@ The gain on the test set is smaller than in cross-validation, and its lower
 bound is close to zero. This is **not a usable detector**: moved cases are under
 1% of test queries and most flagged objects have not moved.
 
+## Comparison with a persistence filter
+A simplified persistence filter (Weibull survival prior per object category),
+five-fold cross-validation by recording, train and validation data only.
+
+| Method | AUROC | Average precision | Caught in riskiest 10% |
+|---|---|---|---|
+| Persistence filter | 0.580 | 0.007 | 12% |
+| Category + time model | 0.731 | 0.016 | 37% |
+
+AUROC difference, 95% range: +0.066 to +0.234.
+
+The filter's risk can only rise with unseen time, unlike the pattern in this
+data. This is our own simple implementation, not a released system.
+
 ## Limitations
 - Who moved an object is inferred from distance, not labelled
 - All recordings share one apartment and many objects, so nothing is shown about
   new homes
 - Sightings and positions come from ground truth, not a detector or tracker
-- No comparison with a published object-memory method yet
+- No comparison with a released object-memory system yet
 - Several models were tried on the validation set
 - Queries from the same gap are related; intervals resample whole recordings
 - Gaps where the wearer was within reach are removed using ground truth
@@ -58,6 +72,7 @@ python attribute.py
 python make_queries.py
 python cross_val.py
 python final_test.py
+python persistence.py
 ```
 
 The dataset and download links are not included. ADT is for non-commercial
